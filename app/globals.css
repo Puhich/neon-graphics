@@ -321,43 +321,44 @@ html[data-admin-theme="light"] {
   }
 }
 
-/* Карта в контактах: плитки OpenStreetMap перекрашены в графит под тёмный
-   стиль сайта. Фильтр только на слое плиток — метка остаётся красной. */
-.contacts-map .leaflet-tile-pane {
-  filter: grayscale(1) invert(1) brightness(1.25) contrast(0.74);
-}
-
-.contacts-map.leaflet-container {
-  background: #2f2f2f;
+/* Карта в контактах (MapLibre): кнопки масштаба тёмные, как карточка контактов. */
+.contacts-map.maplibregl-map {
   font-family: inherit;
 }
 
-.contacts-map .leaflet-control-attribution {
-  background: rgb(15 15 13 / 0.72);
-  color: #8a8a86;
+.contacts-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: transparent;
+  color: #8a8a8a;
   font-size: 11px;
+  line-height: 1.4;
   padding: 2px 8px;
   border-radius: 0 8px 0 0;
 }
 
-.contacts-map .leaflet-control-attribution a {
-  color: #b4b4b0;
+.contacts-map .maplibregl-ctrl-attrib a {
+  color: #6e6e6e;
 }
 
-.contacts-map .leaflet-bar {
+.contacts-map .maplibregl-ctrl-bottom-left .maplibregl-ctrl {
+  margin: 0;
+}
+
+.contacts-map .maplibregl-ctrl-group {
+  background: #1d1d1b;
   border: 1px solid #2e2e2b;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
 }
 
-.contacts-map .leaflet-bar a,
-.contacts-map .leaflet-bar a:hover {
-  background: #1d1d1b;
-  color: #ffffff;
-  border-bottom-color: #2e2e2b;
+.contacts-map .maplibregl-ctrl-group button + button {
+  border-top-color: #2e2e2b;
 }
 
-.contacts-map .leaflet-bar a:hover {
+.contacts-map .maplibregl-ctrl-group button:not(:disabled):hover {
   background: #2a2a28;
+}
+
+.contacts-map .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
 }
