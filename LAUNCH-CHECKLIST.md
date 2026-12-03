@@ -75,8 +75,8 @@ repositories** → `neon-graphics`. Permissions → Repository permissions → *
 
 ## 2. Домен
 
-- [x] Домен `неон-графикс.рф` (punycode `xn----8sbigsmpbixo7a.xn--p1ai`), DNS на Beget, A-запись `@` → 84.54.30.209
-- [ ] A-запись `www` → 84.54.30.209 (сейчас ещё старый IP парковки). После этого: `certbot --nginx -d xn----8sbigsmpbixo7a.xn--p1ai -d www.xn----8sbigsmpbixo7a.xn--p1ai --expand` и редирект www → без www
+- [x] Домен `неон-графикс.рф` (punycode `xn----8sbigsmpbixo7a.xn--p1ai`), DNS на Beget, A-запись `@` → 155.212.185.83
+- [ ] A-запись `www` → 155.212.185.83 (сейчас ещё старый IP парковки). После этого: `certbot --nginx -d xn----8sbigsmpbixo7a.xn--p1ai -d www.xn----8sbigsmpbixo7a.xn--p1ai --expand` и редирект www → без www
 - [x] Сертификат Let's Encrypt для основного домена, http → https
 - [x] Адрес сайта вписан в админке и опубликован (canonical, sitemap, OG проверены)
 
@@ -137,9 +137,11 @@ repositories** → `neon-graphics`. Permissions → Repository permissions → *
 - [ ] Объяснить, что после «Опубликовать» изменения появляются на сайте сразу
 - [ ] Объяснить, что каждая публикация сохраняется в истории и её можно откатить (через разработчика)
 
-## 10. Переезд с Vercel на свой сервер — СДЕЛАНО 2026-09-17
+## 10. Свой сервер на Beget — развёрнут 2026-09-17, восстановлен 2026-12-03
 
-Сайт работает на **VPS Beget** (84.54.30.209, root по SSH-ключу, приложение под
+**2026-12-03:** после месячной аварии Beget старый сервер был удалён; сайт заново развёрнут из GitHub на новом VPS (155.212.185.83) за час. Порядок восстановления: создать VPS (Ubuntu 24.04, 2 ГБ, SSH-ключ текущего мака) → swap, nginx, Node 20, PM2 → клонировать репозиторий, положить `.env` → `deploy/deploy.sh --force` → A-записи домена и www на новый IP → `certbot certonly --nginx` → положить `deploy/nginx.conf`.
+
+Сайт работает на **VPS Beget** (155.212.185.83, root по SSH-ключу, приложение под
 пользователем `app` в `/var/www/neon`). Ниже — что и как настроено.
 
 Конфигурация: 1–2 ядра, **2 ГБ RAM** минимум — `next build` вместе с `sharp` на 1 ГБ
