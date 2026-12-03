@@ -320,3 +320,44 @@ html[data-admin-theme="light"] {
     mask-image: none !important;
   }
 }
+
+/* Карта в контактах: плитки OpenStreetMap перекрашены в графит под тёмный
+   стиль сайта. Фильтр только на слое плиток — метка остаётся красной. */
+.contacts-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(1.25) contrast(0.74);
+}
+
+.contacts-map.leaflet-container {
+  background: #141412;
+  font-family: inherit;
+}
+
+.contacts-map .leaflet-control-attribution {
+  background: rgb(15 15 13 / 0.72);
+  color: #8a8a86;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 0 8px 0 0;
+}
+
+.contacts-map .leaflet-control-attribution a {
+  color: #b4b4b0;
+}
+
+.contacts-map .leaflet-bar {
+  border: 1px solid #2e2e2b;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.contacts-map .leaflet-bar a,
+.contacts-map .leaflet-bar a:hover {
+  background: #1d1d1b;
+  color: #ffffff;
+  border-bottom-color: #2e2e2b;
+}
+
+.contacts-map .leaflet-bar a:hover {
+  background: #2a2a28;
+}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import ContactsMap from "@/components/ContactsMap";
 import type { SiteContent } from "@/lib/content-schema";
 import { mailtoHref, telHref } from "@/lib/site";
 
@@ -34,24 +35,10 @@ function Icon({ path, muted = false }: { path: string; muted?: boolean }) {
   );
 }
 
-function getMapUrls(contacts: ContactsContent) {
-  const [lat, lon] = contacts.mapCenter;
-  const [centerLat, centerLon] = contacts.mapWidgetCenter;
-  const encodedCenter = `${centerLon}%2C${centerLat}`;
-  const encodedPoint = `${lon}%2C${lat}`;
-  const mobileCenter = `${lon}%2C${lat + 0.0075}`;
-
-  return {
-    widget: `https://yandex.ru/map-widget/v1/?ll=${encodedCenter}&pt=${encodedPoint}%2Cpm2rdm&z=${contacts.mapZoom}&l=map`,
-    mobileWidget: `https://yandex.ru/map-widget/v1/?ll=${mobileCenter}&pt=${encodedPoint}%2Cpm2rdm&z=${contacts.mapZoom}&l=map`
-  };
-}
-
 export default function Contacts({ contacts, company }: ContactsProps) {
-  const mapUrls = getMapUrls(contacts);
   const sectionRef = useRef<HTMLElement>(null);
-  // Карта — тяжёлый сторонний iframe: грузим, только когда секция подъезжает
-  // к экрану.
+  // Карта подгружает библиотеку и тайлы: грузим, только когда секция
+  // подъезжает к экрану.
   const [isNear, setIsNear] = useState(false);
 
   useEffect(() => {
@@ -83,29 +70,19 @@ export default function Contacts({ contacts, company }: ContactsProps) {
     <section className="relative z-20 bg-brand-bg text-white" id={contacts.id} ref={sectionRef}>
       <div className="relative min-h-[700px] overflow-hidden">
         {showMap ? (
-          <>
-            <iframe
-              aria-label={contacts.mapAlt}
-              className="absolute inset-0 hidden h-full w-full border-0 md:block"
-              loading="eager"
-              src={mapUrls.widget}
-              title={contacts.mapAlt}
-            />
-            <iframe
-              aria-label={contacts.mapAlt}
-              className="absolute inset-0 h-full w-full border-0 md:hidden"
-              loading="eager"
-              src={mapUrls.mobileWidget}
-              title={contacts.mapAlt}
-            />
-          </>
+          <ContactsMap
+            desktopCenter={contacts.mapWidgetCenter as [number, number]}
+            label={contacts.mapAlt}
+            point={contacts.mapCenter as [number, number]}
+            zoom={contacts.mapZoom}
+          />
         ) : (
           <div className="absolute inset-0 bg-[#141412]" />
         )}
-        <div className="pointer-events-none absolute inset-0 bg-[#0f0f0d]/48" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#0f0f0d]/25" />
 
         <div className="relative z-10 mx-auto flex min-h-[700px] max-w-[1440px] items-start px-5 pb-72 pt-10 sm:px-6 md:py-16 lg:px-20">
-          <div className="reveal w-full rounded-2xl border border-[#2a2a28] bg-[#151513]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur md:w-[480px] md:p-[30px]">
+          <div data-map-avoid className="reveal w-full rounded-2xl border border-[#2a2a28] bg-[#151513]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur md:w-[480px] md:p-[30px]">
             <h2 className="font-heading text-[26px]">{contacts.title}</h2>
 
             <div className="mt-5 grid gap-2">
